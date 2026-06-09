@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Puchhhu Janvi ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9ec4,#ffd6e8,#ffc8dd);
+}
+
+.card{
+width:90%;
+max-width:400px;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+animation:pop 1s ease;
+z-index:10;
+}
+
+@keyframes pop{
+from{
+transform:scale(0.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+h1{
+color:white;
+font-size:2rem;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 25px #ff4081;
+}
+}
+
+.name{
+font-size:1.8rem;
+font-weight:bold;
+color:#fff;
+margin-bottom:15px;
+}
+
+.message{
+font-size:1rem;
+line-height:1.7;
+color:white;
+margin-top:15px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4081;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:25px;
+animation:float 8s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<div class="name">💖 Puchhhu Janvi 💖</div>
+
+<div class="message">
+May your smile always shine brighter than the stars ✨<br><br>
+Wishing you endless happiness, love, success and beautiful memories. ❤️<br><br>
+You are truly special and deserve all the happiness in the world. 🌸
+</div>
+
+<button onclick="celebrate()">🎉 Click for Surprise 🎉</button>
+</div>
+
+<script>
+
+// Initial Confetti
+setTimeout(()=>{
+confetti({
+particleCount:200,
+spread:180,
+origin:{y:0.6}
+});
+},500);
+
+// Button Confetti
+function celebrate(){
+confetti({
+particleCount:300,
+spread:200,
+origin:{y:0.5}
+});
+}
+
+// Floating Hearts
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
